@@ -35,6 +35,10 @@
         ad_storage: 'denied', analytics_storage: 'denied',
         ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500
       });
+      // Çerez onayı verilmeyen ziyaretçide reklam tıklama kimliğini (gclid) sayfa içinde taşır;
+      // dönüşüm reklam tıklamasıyla eşleşebilsin. Onay yoksa kimlik çerezlere yazılmaz.
+      gtag('set', 'url_passthrough', true);
+      gtag('set', 'ads_data_redaction', true);
       // gtag.js ve kimlikler uygulama açılırken src/lib/analytics.ts tarafından yüklenir
     </script>
   </head>
